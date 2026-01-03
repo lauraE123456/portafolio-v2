@@ -9,23 +9,22 @@ app.use(cors());
 app.use(express.json());
 PORT = 3001;
 //route for get all empleados
-app.get("/empleados", (req, res) => {
-  const sql = "SELECT * FROM empleados";
+app.get("/comments", (req, res) => {
+  const sql = "SELECT * FROM comments";
   db.query(sql, (err, results) => {
     if (err) {
       return res
         .status(500)
-        .json({ error: "error al obtener los datos del empleado" });
+        .json({ error: "error al obtener los datos del comentario" });
     }
     return res.json(results);
   });
 });
 
-app.post("/empleados", (req, res) => {
-  const { nombre, edad, pais, cargo, anios } = req.body;
-  const sql =
-    "INSERT INTO empleados (nombre,edad,pais,cargo, anios) VALUES (?,?,?,?,?)";
-  db.query(sql, [nombre, edad, pais, cargo, anios], (err, result) => {
+app.post("/comments", (req, res) => {
+  const { name, email, message } = req.body;
+  const sql = "INSERT INTO comments (name, email, message) VALUES (?,?,?)";
+  db.query(sql, [name, email, message], (err, result) => {
     if (err) {
       return res
         .status(500)
@@ -34,18 +33,16 @@ app.post("/empleados", (req, res) => {
     return res.json({
       message: "empleado guardado correctamente",
       id: result.insertId,
-      nombre,
-      edad,
-      pais,
-      cargo,
-      anios,
+      name,
+      email,
+      message,
     });
   });
 });
 
 app.put("/empleados/:id", (req, res) => {
   const { id } = req.params;
-  const { nombre, edad, pais, cargo, anios } = req.body;
+  const { name, email, message } = req.body;
   const sql =
     "UPDATE empleados SET nombre=?,edad=?,pais=?,cargo=?,anios=? WHERE id=?";
   db.query(sql, [id, nombre, edad, pais, cargo, anios], (err, result) => {
